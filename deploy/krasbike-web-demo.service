@@ -1,0 +1,35 @@
+[Unit]
+Description=KrasBike isolated synthetic website demo
+After=network.target
+
+[Service]
+Type=simple
+User=krasbike
+Group=krasbike
+WorkingDirectory=/opt/krasbike
+RuntimeDirectory=krasbike-web-demo
+RuntimeDirectoryMode=0700
+Environment=KRASBIKE_MODE=demo
+Environment=KRASBIKE_DEMO_DIR=/run/krasbike-web-demo
+Environment=KRASBIKE_BIND=0.0.0.0
+Environment=KRASBIKE_PORT=80
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/krasbike/web_demo.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/krasbike-web-demo
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+RestrictSUIDSGID=true
+RuntimeMaxSec=7d
+MemoryMax=180M
+TasksMax=80
+
+[Install]
+WantedBy=multi-user.target
